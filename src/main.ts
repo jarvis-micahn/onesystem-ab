@@ -23,9 +23,15 @@ function flag(name: string, fallback?: string): string | undefined {
 }
 
 const corpusPath = flag("corpus", join(import.meta.dir, "..", "corpus", "default.json"))!
-const models = args.includes("--models")
-  ? args.slice(args.indexOf("--models") + 1).filter((a) => !a.startsWith("--"))
-  : ["laya", "julia", "rizzo"]
+const models = args.includes("--models") ? modelsAfterFlag() : ["laya", "julia", "rizzo"]
+
+function modelsAfterFlag(): string[] {
+  const out: string[] = []
+  for (let i = args.indexOf("--models") + 1; i < args.length && !args[i]!.startsWith("--"); i++) {
+    out.push(args[i]!)
+  }
+  return out
+}
 const repeat = Number(flag("repeat", "1"))
 
 const health = await available()

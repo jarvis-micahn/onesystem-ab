@@ -172,8 +172,13 @@ export interface RunReport {
  */
 const STATE_SHAPE: Record<string, "object" | "string"> = {
   laya: "object",
+  vega: "object",
   julia: "string",
   rizzo: "object",
+}
+
+function stateShape(model: string): "object" | "string" {
+  return STATE_SHAPE[model] ?? (model.startsWith("rizzo") ? "object" : "string")
 }
 
 function stateText(q: Question): string {
@@ -182,7 +187,7 @@ function stateText(q: Question): string {
 
 /** Every model answers `state` + named questions. Only the state wrapper differs. */
 function payload(q: Question, model: string) {
-  const shape = STATE_SHAPE[model] ?? "string"
+  const shape = stateShape(model)
   return {
     state: shape === "object" ? { situation: stateText(q) } : stateText(q),
     questions: { [q.id]: { type: q.type, instructions: q.instructions, criteria: q.criteria } },

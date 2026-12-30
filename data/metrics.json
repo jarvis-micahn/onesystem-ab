@@ -1,6 +1,49 @@
 {
   "_note": "Measured separately from a warm run: cold is the first call after `onesystem stop && start`, so it includes model load. VRAM is from GET /health with all three warm, i.e. resident device memory per backend, not peak.",
-  "measuredAt": "2026-09-29",
-  "coldMs": { "laya": 8300, "julia": 11926, "rizzo": 7357 },
-  "vram": { "laya": 3204447744, "julia": 1148576000, "rizzo": 6396316672 }
+  "measuredAt": "2026-12-30",
+  "coldMs": {
+    "laya": 8300,
+    "julia": 11926,
+    "rizzo": 7357
+  },
+  "vram": {
+    "laya": 3204447744,
+    "julia": 1148576000,
+    "rizzo": 6396316672
+  },
+  "trialsNote": "2026-12-30 trials. coldMs is the first case after a fresh daemon start; warmMs is the median of all warm cases across the three corpora. vramBytes is the driver resident VRAM from onesystem status while warm (rizzo-cpu holds none). diskBytes is the installed runtime plus weights for that engine; the rizzo variants share one ~149 MB runtime.",
+  "trials": [
+    {
+      "model": "vega",
+      "device": "AMD Radeon RX 9070 XT (ROCm 6.4, torch 2.9.0+rocm6.4)",
+      "coldMs": 29372,
+      "warmMs": 69,
+      "vramBytes": 2279948288,
+      "diskBytes": 17438327657
+    },
+    {
+      "model": "rizzo-q8-vulkan",
+      "device": "AMD Radeon RX 9070 XT (Vulkan, llama.cpp b11081)",
+      "coldMs": 18157,
+      "warmMs": 378,
+      "vramBytes": 6398423040,
+      "diskBytes": 4524224582
+    },
+    {
+      "model": "rizzo-q4_k_m",
+      "device": "AMD Radeon RX 9070 XT (Vulkan, llama.cpp b11081)",
+      "coldMs": 7510,
+      "warmMs": 334,
+      "vramBytes": 4539416576,
+      "diskBytes": 2749427782
+    },
+    {
+      "model": "rizzo-cpu",
+      "device": "AMD Ryzen 7 5800X (CPU, llama.cpp b11081)",
+      "coldMs": 10279,
+      "warmMs": 7046,
+      "vramBytes": 0,
+      "diskBytes": 4524224582
+    }
+  ]
 }
