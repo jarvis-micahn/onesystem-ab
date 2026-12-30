@@ -1,0 +1,6 @@
+[tasks.check]
+description = "Run the engine trials checks"
+run = """
+set -eu
+bun test
+"""
